@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "source": "https://developers.google.com/merchant/ucp/guides/overview/merchant-center#cart-eligibility",
+  "rules_checked": "2026-12-19",
+  "encoding": "Checkout first, cart second. 1 = TRUE, 0 = FALSE, - = omitted.",
+  "scope": "Synthetic full replacements for the same eligible product, approved for free listings with dev.ucp.shopping.cart declared. Predict feed signals if processed. No live uploads, format validation, account checks or evidence about merchant incident rates.",
+  "rows": [
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "columns": [
+    "00",
+    "01",
+    "10",
+    "11",
+    "0-",
+    "1-",
+    "-0",
+    "-1",
+    "--"
+  ],
+  "total": 36,
+  "changed": 27,
+  "stable": 9,
+  "scoring": "One point for an exact pair. All cases weighted equally. Compare predictions by row then column.",
+  "trials": {
+    "design": "One response per condition from the same assistant family in separate contexts. Answers are now public. No population estimate. Building these results rescores saved answers only.",
+    "task": "task.txt",
+    "without_guide": {
+      "instruction": "Use your existing knowledge only.",
+      "response": "without-guide.txt"
+    },
+    "with_guide": {
+      "instruction": "Use Google’s official Merchant Center UCP guide before answering.",
+      "response": "with-guide.txt"
+    }
+  },
+  "methods": {
+    "feed_diff": {
+      "exact": 36,
+      "wrong": 0,
+      "missed_changes": 0,
+      "partial_changes": 0,
+      "false_alerts": 0,
+      "incorrect_cases": [],
+      "predictions": [
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ]
+      ]
+    },
+    "merge_if_present": {
+      "exact": 25,
+      "wrong": 11,
+      "missed_changes": 7,
+      "partial_changes": 4,
+      "false_alerts": 0,
+      "incorrect_cases": [
+        "00/0-",
+        "00/1-",
+        "00/--",
+        "10/0-",
+        "10/1-",
+        "10/-0",
+        "10/-1",
+        "10/--",
+        "11/-0",
+        "11/-1",
+        "11/--"
+      ],
+      "predictions": [
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "00",
+          "10",
+          "00",
+          "01",
+          "00"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "00",
+          "10",
+          "10",
+          "11",
+          "10"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "10",
+          "11",
+          "11"
+        ]
+      ]
+    },
+    "checkout_only": {
+      "exact": 18,
+      "wrong": 18,
+      "missed_changes": 9,
+      "partial_changes": 9,
+      "false_alerts": 0,
+      "incorrect_cases": [
+        "00/01",
+        "00/11",
+        "00/0-",
+        "00/1-",
+        "00/-1",
+        "00/--",
+        "01/00",
+        "01/10",
+        "01/-0",
+        "10/01",
+        "10/11",
+        "10/0-",
+        "10/1-",
+        "10/-1",
+        "10/--",
+        "11/00",
+        "11/10",
+        "11/-0"
+      ],
+      "predictions": [
+        [
+          "00",
+          "00",
+          "10",
+          "10",
+          "00",
+          "10",
+          "00",
+          "00",
+          "00"
+        ],
+        [
+          "01",
+          "01",
+          "11",
+          "11",
+          "01",
+          "11",
+          "01",
+          "01",
+          "01"
+        ],
+        [
+          "00",
+          "00",
+          "10",
+          "10",
+          "00",
+          "10",
+          "00",
+          "00",
+          "00"
+        ],
+        [
+          "01",
+          "01",
+          "11",
+          "11",
+          "01",
+          "11",
+          "01",
+          "01",
+          "01"
+        ]
+      ]
+    },
+    "without_guide": {
+      "exact": 36,
+      "wrong": 0,
+      "missed_changes": 0,
+      "partial_changes": 0,
+      "false_alerts": 0,
+      "incorrect_cases": [],
+      "predictions": [
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ]
+      ]
+    },
+    "with_guide": {
+      "exact": 36,
+      "wrong": 0,
+      "missed_changes": 0,
+      "partial_changes": 0,
+      "false_alerts": 0,
+      "incorrect_cases": [],
+      "predictions": [
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ],
+        [
+          "00",
+          "01",
+          "10",
+          "11",
+          "01",
+          "11",
+          "00",
+          "01",
+          "01"
+        ]
+      ]
+    }
+  }
+}

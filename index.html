@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>UCP Feed Diff — Google Merchant Center checkout &amp; cart eligibility checker</title>
+<meta name="description" content="Compare two Google Merchant Center CSV or TSV feeds locally. Find UCP checkout, cart transfer and merchant_item_id changes. Includes a 36-case benchmark, a 1,000-item catalog and a JSON CLI.">
+<link rel="canonical" href="https://raulkr.github.io/ucp-feed-diff/">
+<meta property="og:title" content="UCP Feed Diff · What changed in your product feed?">
+<meta property="og:description" content="A local comparison tool and two reproducible feed migration tests for shopping agents.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://raulkr.github.io/ucp-feed-diff/">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"><link rel="alternate" type="application/json" href="benchmark/results.json" title="Flag benchmark results">
+<script defer src="skills/ucp-feed-diff/scripts/diff.js"></script><script defer src="ui.js"></script></head>
+<body>
+<header><div class="wrap menu"><a class="brand" href="./"><img width="32" height="32" alt="" src="mark.svg">UCP Feed Diff</a>
+<nav><a href="#benchmark">Benchmark</a><a href="#agents">For agents</a><a class="repo" href="https://github.com/raulkr/ucp-feed-diff">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<section id="compare">
+<p class="eyeline">Google Merchant Center &nbsp; / &nbsp; Feed comparison</p>
+<h1>What changed in your product feed?</h1>
+<p class="intro">Compare two exports before publishing. Spot changes to direct checkout, cart transfer and the product ID your checkout receives.</p>
+<div id="files">
+<label class="slot"><span class="seq">01</span><span class="choice"><strong>Previous feed</strong><span id="name0">Choose CSV or TSV</span></span><span class="browse">Browse</span><input id="old" aria-label="Choose previous feed" type="file" accept=".csv,.tsv,.txt"></label>
+<label class="slot"><span class="seq">02</span><span class="choice"><strong>Next feed</strong><span id="name1">Choose CSV or TSV</span></span><span class="browse">Browse</span><input id="new" aria-label="Choose next feed" type="file" accept=".csv,.tsv,.txt"></label>
+</div>
+<div class="spread guide"><span><svg aria-hidden="true" width="14" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V4a3 3 0 0 1 6 0v3"/></svg> Files stay in this tab. Use two complete exports for the same market and language.</span>
+<button id="reset" class="quiet" type="button">Reset example</button></div>
+<noscript><p>The checker needs JavaScript. You can also run the <a href="#agents">offline CLI</a>.</p></noscript>
+<p id="notice" role="status" hidden></p>
+<div id="report" hidden>
+<div class="spread reporthead"><div><span id="mode" class="tag">Example</span><h2 id="headline">Changes</h2></div><button id="export" class="primary">Download JSON ↓</button></div>
+<div id="stats" aria-live="polite"></div>
+<div class="spread tools"><div class="tabs" id="filter" role="group" aria-label="Filter changes"><button aria-pressed="true" data-k="all">All</button><button data-k="checkout">Checkout</button><button data-k="cart">Cart</button><button data-k="id">ID</button><button data-k="rows">Added / missing</button></div>
+<input id="search" type="search" placeholder="Find a product ID" aria-label="Search product IDs" autocomplete="off"></div>
+<div id="data"><div class="trow th"><div>Product ID</div><div>Checkout</div><div>Cart transfer</div><div>Checkout ID</div><div>Review</div></div><div id="body"></div></div>
+<div class="spread page"><span id="count"></span><div><button class="quiet" id="prev">← Back</button><button class="quiet" id="next">Next →</button></div></div>
+<details id="warnings"><summary id="warning-title"></summary><ul id="warning-list"></ul></details>
+</div>
+<details id="format"><summary>Input format and limits</summary><div class="copy">
+<p>Use two complete UTF-8 snapshots from one product source. Include one unique <code>id</code> per row. Compare like markets and languages. Do not use delta files or supplemental sources. The browser accepts up to 10 MiB per file. Use the CLI for larger files.</p>
+<p>The full header is <code>native_commerce(checkout_eligibility:cart_eligibility)</code>. Use explicit pairs like <code>TRUE:FALSE</code>. A single checkout or cart subfield and the older <code>native_commerce</code> checkout alias are also recognized. If you use both features, Google requires the composite format. Empty positions are modeled as omitted, without testing whether Google would accept that encoding.</p>
+<p>Assumes otherwise eligible products approved for free listings and a merchant declaring <code>dev.ucp.shopping.cart</code>. This checks feed signals only. Live approval, policy restrictions, processing rules, overrides and catalog availability can differ. A missing row means only that an ID was absent from this export. Review changes before using them.</p>
+<p><a href="examples/before.tsv" download>Previous sample</a> · <a href="examples/after.tsv" download>Next sample</a> · <a href="examples/report.json">Example JSON</a></p>
+</div></details>
+</section>
+<section id="benchmark">
+<p class="eyeline">Public benchmark &nbsp; / &nbsp; 19 Dec 2026</p>
+<h2>One missing flag can change the cart.</h2>
+<p class="intro">Google replaces the whole flag group on update. An omitted checkout flag defaults to off. An omitted cart flag defaults to on for qualifying items when the merchant declares cart support. <a href="https://developers.google.com/merchant/ucp/guides/overview/merchant-center#cart-eligibility">Read the rules ↗</a></p>
+<div class="benchmark"><div>
+<h3>36 updates, 4 starting states</h3>
+<p>Pick a cell to inspect the next state. Pairs mean checkout first, then cart. <b>1</b> means on, <b>0</b> means off, and <b>–</b> means omitted.</p>
+<div class="matrixclip"><div id="matrix"></div></div>
+<div class="legend"><span>Unchanged</span><span>Change</span><span>Wrong merge result</span></div>
+<div id="explain" aria-live="polite"></div>
+</div><div class="benchright"><h3>Both flags predicted correctly</h3>
+<dl><div><dt>Feed Diff</dt><dd>36 / 36</dd></div><div><dt>Merge nonblank values</dt><dd>25 / 36</dd></div><div><dt>Update checkout only</dt><dd>18 / 36</dd></div><div><dt>Agent without guide</dt><dd>36 / 36</dd></div><div><dt>Agent with guide</dt><dd>36 / 36</dd></div></dl>
+<p>Keeping missing values from the old feed gives 11 wrong predictions. It misses every change in 7 cases and one of two changes in 4.</p>
+<p>These are synthetic transitions. Two single agent runs solved the grid. This small test measures rule handling and says little about relative agent ability or live merchant error rates.</p>
+<p><a href="benchmark/task.txt">Task</a> · <a href="benchmark/cases.json">Cases</a> · <a href="benchmark/results.json">Results</a> · <a href="benchmark/README.md">Method</a></p></div></div>
+<div class="catalog"><h3>Try the 1,000-product migration</h3><p>The second test changes file formats and row order. It includes leading zeros, quoted newlines, remapped IDs and missing records. Of 995 matching IDs, 22 change. Five appear only in each export.</p><p id="trials">One agent matched the complete event list for 16 of the 32 affected IDs. A second run with a short reminder of the flag and ID rules matched all 32. One trial per condition cannot tell us how reliably a reminder helps.</p>
+<p><a href="benchmark/catalog/task.txt">Task</a> · <a href="benchmark/catalog/before.tsv">Before</a> · <a href="benchmark/catalog/after.csv">After</a> · <a href="benchmark/catalog/results.json">Scored results</a> · <a href="benchmark/catalog/README.md">Method</a></p></div>
+</section>
+<section id="agents"><p class="eyeline">Local CLI &nbsp; / &nbsp; No dependencies</p>
+<h2>Run the comparison from an agent.</h2>
+<p class="intro">Use Node.js 18 or later. Review the code first. The tool reads local files and writes JSON to standard output.</p>
+<div class="command"><pre id="commands">git clone https://github.com/raulkr/ucp-feed-diff.git
+cd ucp-feed-diff
+node cli.js examples/before.tsv examples/after.tsv</pre><button type="button" id="copy">Copy</button></div>
+<p>Pass <code>--check</code> to exit with code 1 when changes are found. Input errors exit with code 2. Keep private feeds and reports out of public issues.</p>
+<p><a href="llms.txt">Agent index</a> · <a href="skills/ucp-feed-diff/SKILL.md">Agent skill</a> · <a href="benchmark/results.json">JSON results</a> · <a href="https://github.com/raulkr/ucp-feed-diff/issues">Report a problem</a></p>
+</section>
+</main>
+<footer><div class="wrap spread"><span>Independent research tool. No affiliation with Google.</span><a href="#compare">Back to comparison ↑</a></div></footer>
+</body></html>

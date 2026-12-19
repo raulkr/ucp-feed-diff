@@ -1,0 +1,94 @@
+{
+  "summary": {
+    "before": 5,
+    "after": 5,
+    "matched": 4,
+    "changed": 3,
+    "added": 1,
+    "removed": 1,
+    "checkout_on": 0,
+    "checkout_off": 1,
+    "cart_on": 1,
+    "cart_off": 0,
+    "id_changed": 1
+  },
+  "changes": [
+    {
+      "id": "MUG-01",
+      "events": [
+        "cart_on"
+      ],
+      "before": {
+        "checkout": true,
+        "cart": false,
+        "merchant_id": "mug-white"
+      },
+      "after": {
+        "checkout": true,
+        "cart": true,
+        "merchant_id": "mug-white"
+      }
+    },
+    {
+      "id": "BAG-11",
+      "events": [
+        "checkout_off"
+      ],
+      "before": {
+        "checkout": true,
+        "cart": true,
+        "merchant_id": "bag-11"
+      },
+      "after": {
+        "checkout": false,
+        "cart": true,
+        "merchant_id": "bag-11"
+      }
+    },
+    {
+      "id": "CAP-42",
+      "events": [
+        "id_changed"
+      ],
+      "before": {
+        "checkout": false,
+        "cart": true,
+        "merchant_id": "cap-navy"
+      },
+      "after": {
+        "checkout": false,
+        "cart": true,
+        "merchant_id": "cap-blue"
+      }
+    },
+    {
+      "id": "PIN-02",
+      "events": [
+        "removed"
+      ],
+      "before": {
+        "checkout": false,
+        "cart": true,
+        "merchant_id": "PIN-02"
+      },
+      "after": null
+    },
+    {
+      "id": "TOTE-2",
+      "events": [
+        "added"
+      ],
+      "before": null,
+      "after": {
+        "checkout": true,
+        "cart": true,
+        "merchant_id": "TOTE-2"
+      }
+    }
+  ],
+  "warnings": [
+    "After feed has 2 incomplete composite pairs. Blank slots use defaults here. Confirm upload format.",
+    "Added and removed IDs describe file membership only. Check scope and ID changes.",
+    "Checkout identifiers changed. Confirm they match the IDs accepted by your checkout API."
+  ]
+}

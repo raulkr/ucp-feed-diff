@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "source": "https://developers.google.com/merchant/ucp/guides/overview/merchant-center#cart-eligibility",
+  "rules_checked": "2026-12-19",
+  "encoding": "Checkout first, cart second. 1 = TRUE, 0 = FALSE, - = omitted.",
+  "scope": "Synthetic full replacements for the same eligible product, approved for free listings with dev.ucp.shopping.cart declared. Predict feed signals if processed. No live uploads, format validation, account checks or evidence about merchant incident rates.",
+  "rows": [
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "columns": [
+    "00",
+    "01",
+    "10",
+    "11",
+    "0-",
+    "1-",
+    "-0",
+    "-1",
+    "--"
+  ],
+  "cases": [
+    {
+      "id": "00/00",
+      "before": "00",
+      "incoming": "00",
+      "expected": "00",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n"
+    },
+    {
+      "id": "00/01",
+      "before": "00",
+      "incoming": "01",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n"
+    },
+    {
+      "id": "00/10",
+      "before": "00",
+      "incoming": "10",
+      "expected": "10",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n"
+    },
+    {
+      "id": "00/11",
+      "before": "00",
+      "incoming": "11",
+      "expected": "11",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n"
+    },
+    {
+      "id": "00/0-",
+      "before": "00",
+      "incoming": "0-",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility)\nitem-1\tFALSE\n"
+    },
+    {
+      "id": "00/1-",
+      "before": "00",
+      "incoming": "1-",
+      "expected": "11",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility)\nitem-1\tTRUE\n"
+    },
+    {
+      "id": "00/-0",
+      "before": "00",
+      "incoming": "-0",
+      "expected": "00",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(cart_eligibility)\nitem-1\tFALSE\n"
+    },
+    {
+      "id": "00/-1",
+      "before": "00",
+      "incoming": "-1",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(cart_eligibility)\nitem-1\tTRUE\n"
+    },
+    {
+      "id": "00/--",
+      "before": "00",
+      "incoming": "--",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n",
+      "after_tsv": "id\nitem-1\n"
+    },
+    {
+      "id": "01/00",
+      "before": "01",
+      "incoming": "00",
+      "expected": "00",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n"
+    },
+    {
+      "id": "01/01",
+      "before": "01",
+      "incoming": "01",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n"
+    },
+    {
+      "id": "01/10",
+      "before": "01",
+      "incoming": "10",
+      "expected": "10",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n"
+    },
+    {
+      "id": "01/11",
+      "before": "01",
+      "incoming": "11",
+      "expected": "11",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n"
+    },
+    {
+      "id": "01/0-",
+      "before": "01",
+      "incoming": "0-",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility)\nitem-1\tFALSE\n"
+    },
+    {
+      "id": "01/1-",
+      "before": "01",
+      "incoming": "1-",
+      "expected": "11",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility)\nitem-1\tTRUE\n"
+    },
+    {
+      "id": "01/-0",
+      "before": "01",
+      "incoming": "-0",
+      "expected": "00",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(cart_eligibility)\nitem-1\tFALSE\n"
+    },
+    {
+      "id": "01/-1",
+      "before": "01",
+      "incoming": "-1",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(cart_eligibility)\nitem-1\tTRUE\n"
+    },
+    {
+      "id": "01/--",
+      "before": "01",
+      "incoming": "--",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n",
+      "after_tsv": "id\nitem-1\n"
+    },
+    {
+      "id": "10/00",
+      "before": "10",
+      "incoming": "00",
+      "expected": "00",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n"
+    },
+    {
+      "id": "10/01",
+      "before": "10",
+      "incoming": "01",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n"
+    },
+    {
+      "id": "10/10",
+      "before": "10",
+      "incoming": "10",
+      "expected": "10",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n"
+    },
+    {
+      "id": "10/11",
+      "before": "10",
+      "incoming": "11",
+      "expected": "11",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n"
+    },
+    {
+      "id": "10/0-",
+      "before": "10",
+      "incoming": "0-",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility)\nitem-1\tFALSE\n"
+    },
+    {
+      "id": "10/1-",
+      "before": "10",
+      "incoming": "1-",
+      "expected": "11",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility)\nitem-1\tTRUE\n"
+    },
+    {
+      "id": "10/-0",
+      "before": "10",
+      "incoming": "-0",
+      "expected": "00",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(cart_eligibility)\nitem-1\tFALSE\n"
+    },
+    {
+      "id": "10/-1",
+      "before": "10",
+      "incoming": "-1",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n",
+      "after_tsv": "id\tnative_commerce(cart_eligibility)\nitem-1\tTRUE\n"
+    },
+    {
+      "id": "10/--",
+      "before": "10",
+      "incoming": "--",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n",
+      "after_tsv": "id\nitem-1\n"
+    },
+    {
+      "id": "11/00",
+      "before": "11",
+      "incoming": "00",
+      "expected": "00",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:FALSE\n"
+    },
+    {
+      "id": "11/01",
+      "before": "11",
+      "incoming": "01",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tFALSE:TRUE\n"
+    },
+    {
+      "id": "11/10",
+      "before": "11",
+      "incoming": "10",
+      "expected": "10",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:FALSE\n"
+    },
+    {
+      "id": "11/11",
+      "before": "11",
+      "incoming": "11",
+      "expected": "11",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n"
+    },
+    {
+      "id": "11/0-",
+      "before": "11",
+      "incoming": "0-",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility)\nitem-1\tFALSE\n"
+    },
+    {
+      "id": "11/1-",
+      "before": "11",
+      "incoming": "1-",
+      "expected": "11",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(checkout_eligibility)\nitem-1\tTRUE\n"
+    },
+    {
+      "id": "11/-0",
+      "before": "11",
+      "incoming": "-0",
+      "expected": "00",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(cart_eligibility)\nitem-1\tFALSE\n"
+    },
+    {
+      "id": "11/-1",
+      "before": "11",
+      "incoming": "-1",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n",
+      "after_tsv": "id\tnative_commerce(cart_eligibility)\nitem-1\tTRUE\n"
+    },
+    {
+      "id": "11/--",
+      "before": "11",
+      "incoming": "--",
+      "expected": "01",
+      "before_tsv": "id\tnative_commerce(checkout_eligibility:cart_eligibility)\nitem-1\tTRUE:TRUE\n",
+      "after_tsv": "id\nitem-1\n"
+    }
+  ]
+}

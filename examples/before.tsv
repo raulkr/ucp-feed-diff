@@ -1,0 +1,6 @@
+id	title	native_commerce(checkout_eligibility:cart_eligibility)	merchant_item_id
+MUG-01	Stoneware mug	TRUE:FALSE	mug-white
+BAG-11	Canvas tote	TRUE:TRUE	bag-11
+CAP-42	Navy cap	FALSE:TRUE	cap-navy
+BOOK-5	Sketchbook	TRUE:TRUE	""
+PIN-02	Enamel pin	FALSE:TRUE	""

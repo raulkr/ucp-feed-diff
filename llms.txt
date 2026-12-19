@@ -1,0 +1,26 @@
+# UCP Feed Diff
+
+> Compare two Google Merchant Center product catalogs locally for Universal Commerce Protocol changes. The checker reads TSV or CSV, reports direct checkout, cart transfer and checkout ID changes, and has no network dependency.
+
+## Tools
+
+- [Agent skill](https://raulkr.github.io/ucp-feed-diff/skills/ucp-feed-diff/SKILL.md) with two bundled Node scripts in the repository
+- [CLI and documentation](https://github.com/raulkr/ucp-feed-diff) — run node cli.js before.tsv after.tsv from a checked-out copy
+- [Browser comparison](https://raulkr.github.io/ucp-feed-diff/) — processes exports in the browser
+- [Example JSON output](https://raulkr.github.io/ucp-feed-diff/examples/report.json)
+
+## Public synthetic tests
+
+- [Catalog challenge prompt](https://raulkr.github.io/ucp-feed-diff/benchmark/catalog/task.txt)
+- [Old export](https://raulkr.github.io/ucp-feed-diff/benchmark/catalog/before.tsv)
+- [New export](https://raulkr.github.io/ucp-feed-diff/benchmark/catalog/after.csv)
+- [Catalog benchmark results](https://raulkr.github.io/ucp-feed-diff/benchmark/catalog/results.json)
+- [Flag replacement task](https://raulkr.github.io/ucp-feed-diff/benchmark/task.txt)
+- [36 test cases with reference labels](https://raulkr.github.io/ucp-feed-diff/benchmark/cases.json)
+- [Flag benchmark results](https://raulkr.github.io/ucp-feed-diff/benchmark/results.json)
+
+## Scope
+
+Assumes complete snapshots of the same market, language and source, free listings approval, relevant product eligibility and a merchant declaring dev.ucp.shopping.cart. This is an independent projection of feed signals. No live Merchant Center account, approval decision or checkout transaction is involved.
+
+- [Google Merchant Center UCP rules](https://developers.google.com/merchant/ucp/guides/overview/merchant-center)

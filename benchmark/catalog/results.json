@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "source": "https://developers.google.com/merchant/ucp/guides/overview/merchant-center#cart-eligibility",
+  "rules_checked": "2026-12-19",
+  "scope": "Synthetic complete exports. Assume approved listings, eligible products and declared cart capability. Blank commerce group means both flags absent. No live uploads or merchant data.",
+  "scoring": "One point per changed ID with the exact event set. Include additions and removals. Report false positive IDs separately.",
+  "before": 1000,
+  "after": 1000,
+  "matched": 995,
+  "matched_changed": 22,
+  "unchanged": 973,
+  "total": 32,
+  "event_counts": {
+    "added": 5,
+    "cart_off": 4,
+    "cart_on": 10,
+    "checkout_off": 7,
+    "checkout_on": 6,
+    "id_changed": 6,
+    "removed": 5
+  },
+  "trials": {
+    "design": "One isolated coding-agent trial in each condition, same assistant family. Access to task.txt, both exports and standard-library tools. Rescoring uses saved outputs. No population estimate.",
+    "without_reminder": {
+      "response": "without-reminder.json"
+    },
+    "with_reminder": {
+      "response": "with-reminder.json",
+      "additional_instruction": "A new native_commerce group replaces the whole old group. An absent checkout flag defaults to false, and an absent cart flag to true under these assumptions. A nonblank merchant_item_id takes priority over id."
+    }
+  },
+  "methods": {
+    "feed_diff": {
+      "total": 32,
+      "exact": 32,
+      "missed": 0,
+      "partial_or_wrong": 0,
+      "false_positives": 0,
+      "missed_ids": [],
+      "partial_or_wrong_ids": [],
+      "false_positive_ids": [],
+      "missing_events": 0,
+      "extra_events": 0,
+      "event_differences": {}
+    },
+    "without_reminder": {
+      "total": 32,
+      "exact": 16,
+      "missed": 4,
+      "partial_or_wrong": 12,
+      "false_positives": 0,
+      "missed_ids": [
+        "X-00103",
+        "X-00275",
+        "X-00587",
+        "X-00927"
+      ],
+      "partial_or_wrong_ids": [
+        "01",
+        "1",
+        "SHOP-B",
+        "X-00016",
+        "X-00066",
+        "X-00140",
+        "X-00340",
+        "X-00342",
+        "X-00402",
+        "X-00565",
+        "X-00808",
+        "X-00910"
+      ],
+      "false_positive_ids": [],
+      "missing_events": 12,
+      "extra_events": 4,
+      "event_differences": {
+        "01": {
+          "missing": [],
+          "extra": [
+            "cart_off"
+          ]
+        },
+        "1": {
+          "missing": [],
+          "extra": [
+            "cart_on"
+          ]
+        },
+        "SHOP-B": {
+          "missing": [
+            "cart_on"
+          ],
+          "extra": []
+        },
+        "X-00016": {
+          "missing": [
+            "cart_on"
+          ],
+          "extra": []
+        },
+        "X-00066": {
+          "missing": [
+            "cart_off"
+          ],
+          "extra": []
+        },
+        "X-00103": {
+          "missing": [
+            "cart_on"
+          ],
+          "extra": []
+        },
+        "X-00140": {
+          "missing": [
+            "cart_on"
+          ],
+          "extra": []
+        },
+        "X-00275": {
+          "missing": [
+            "cart_on"
+          ],
+          "extra": []
+        },
+        "X-00340": {
+          "missing": [
+            "cart_on"
+          ],
+          "extra": []
+        },
+        "X-00342": {
+          "missing": [
+            "cart_off"
+          ],
+          "extra": []
+        },
+        "X-00402": {
+          "missing": [],
+          "extra": [
+            "cart_on"
+          ]
+        },
+        "X-00565": {
+          "missing": [],
+          "extra": [
+            "cart_off"
+          ]
+        },
+        "X-00587": {
+          "missing": [
+            "cart_on"
+          ],
+          "extra": []
+        },
+        "X-00808": {
+          "missing": [
+            "cart_on"
+          ],
+          "extra": []
+        },
+        "X-00910": {
+          "missing": [
+            "cart_off"
+          ],
+          "extra": []
+        },
+        "X-00927": {
+          "missing": [
+            "cart_on"
+          ],
+          "extra": []
+        }
+      }
+    },
+    "with_reminder": {
+      "total": 32,
+      "exact": 32,
+      "missed": 0,
+      "partial_or_wrong": 0,
+      "false_positives": 0,
+      "missed_ids": [],
+      "partial_or_wrong_ids": [],
+      "false_positive_ids": [],
+      "missing_events": 0,
+      "extra_events": 0,
+      "event_differences": {}
+    }
+  }
+}
